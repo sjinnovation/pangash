@@ -8,11 +8,11 @@
 
 | Item | Link |
 | --- | --- |
-| Source repository (company GitHub) | <COMPANY_REPO_URL> |
-| Live URL | <LIVE_URL> |
-| Demo video | <DEMO_VIDEO_URL> |
+| Source repository (company GitHub) | https://github.com/sjinnovation/pangash |
+| Live URL | Pangash is local-first; run it with `npm run pangash-run -- --share --demo` and share through the ngrok tunnel URL it prints. |
+| Demo video | Placeholder: demo video link to be added |
 
-If <LIVE_URL> is still a placeholder, Pangash runs locally. Follow "Run locally" below; the demo video shows the full flow.
+There is no hosted deployment by design. Follow the instructions under "How judges can test it" below to try Pangash.
 
 ## What Pangash does
 
@@ -45,12 +45,12 @@ A bug report that says "checkout is broken" usually leaves out the details a dev
 
 ## How judges can test it
 
-**Live URL:** open <LIVE_URL> and a replay link such as `<LIVE_URL>/r/<id>`. The viewer, comments and HTTP MCP endpoint are served from the web app. Docker sandbox capture runs locally.
+**Try it live:** Pangash is local-first; run it with `npm run pangash-run -- --share --demo` and share through the ngrok tunnel URL it prints. Open that URL or a replay link such as `https://<ngrok>/r/<id>`. The viewer, comments and HTTP MCP endpoint are served from the web app. Docker sandbox capture runs locally.
 
 **Run locally with one command (Windows, macOS or Linux, Node 22+, Docker Desktop running):**
 
 ```powershell
-git clone <COMPANY_REPO_URL> pangash
+git clone https://github.com/sjinnovation/pangash.git pangash
 cd pangash
 npm install
 npm link                 # once; or skip it and use `npm run pangash-run`

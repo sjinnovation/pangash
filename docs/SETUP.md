@@ -12,7 +12,7 @@ Everything runs for free on one machine: Docker Desktop for Postgres and the san
 ## 0. Fastest path: one command
 
 ```powershell
-git clone <COMPANY_REPO_URL> pangash
+git clone https://github.com/sjinnovation/pangash.git pangash
 cd pangash
 npm install
 npm link          # once; adds `pangash-run` (or use `npm run pangash-run`)
@@ -38,7 +38,7 @@ If Docker Desktop is off, `pangash-run` prints a short message and exits. Start 
 ## 1. Install and check
 
 ```powershell
-git clone <COMPANY_REPO_URL> pangash
+git clone https://github.com/sjinnovation/pangash.git pangash
 cd pangash
 npm run setup     # creates .env with generated secrets, creates data/blobs, installs dependencies
 npm run doctor    # PASS/WARN/FAIL checklist with a fix for each failure

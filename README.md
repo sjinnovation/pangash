@@ -2,9 +2,33 @@
 
 **Pangash — Sandboxed browser debug agent with team replay + Cursor MCP**
 
-Pangash records what actually happened in the browser when a bug shows up: the video, plus the DevTools console, network requests (with bodies), user actions, errors and device info. Everything is lined up on one timeline. You share the recording as a replay link, teammates leave timestamped comments, and Cursor can read the same evidence through the Pangash MCP server and explain why it failed.
+## The problem
 
-There are two ways to capture. The **Docker sandbox** runs a page in headless Chromium inside a locked-down container. The **MV3 Chrome extension** records your own tab.
+A QA engineer finds a bug and writes "Checkout doesn't work." The developer can't reproduce it, asks for screenshots, console logs, the failing request, browser version, steps… and the ticket bounces back and forth for hours or days. The evidence existed in the QA's browser for a few seconds — and then it was gone.
+
+## What Pangash changes
+
+| Before | With Pangash |
+| --- | --- |
+| Text bug report + a screenshot | One link with video, console, network (with bodies), clicks and device info on one timeline |
+| "Can you send me the logs?" | Every log and request is already in the replay, click one to jump the video there |
+| Developer reproduces the bug manually | Developer watches the exact moment it failed |
+| AI assistant guesses from a vague description | Cursor reads the real evidence through Pangash MCP and points to the cause |
+| Paid SaaS, uploads to someone else's cloud | Free, runs on your own machine, share via a tunnel only when you choose |
+
+## How it uses AI
+
+Pangash turns a bug recording into context an AI coding agent can query. The Pangash MCP server gives Cursor read-only tools (`get_recording`, `get_console_logs`, `get_network_requests`, `get_network_request_body`, `get_user_events`, and more), so a developer can paste one replay link and ask *"why did this fail?"* — and the agent answers from the actual failing request and error, not from guesswork.
+
+## Who benefits
+
+- **QA:** report a bug in one click, no manual log collecting.
+- **Developers:** get full context up front and fix instead of reproduce.
+- **Teams:** one shared link, timestamped comments, works for one tester or a whole team, free.
+
+## Capturing a bug
+
+There are two ways to capture. The **Docker sandbox** runs a page in headless Chromium inside a locked-down container. The **MV3 Chrome extension** records your own tab. Both also capture browser errors and line them up with the other captured evidence on one timeline.
 
 ## Features
 
@@ -32,7 +56,7 @@ There are two ways to capture. The **Docker sandbox** runs a page in headless Ch
 ### Run it
 
 ```powershell
-git clone <COMPANY_REPO_URL> pangash
+git clone https://github.com/sjinnovation/pangash.git pangash
 cd pangash
 npm install
 npm run pangash-run -- --share --demo
@@ -84,9 +108,9 @@ docs                 Schema, setup, architecture, isolation, submission
 
 | Item | Link |
 | --- | --- |
-| Source repository | <COMPANY_REPO_URL> |
-| Live URL | <LIVE_URL> |
-| Demo video | <DEMO_VIDEO_URL> |
+| Source repository | https://github.com/sjinnovation/pangash |
+| Live URL | Pangash is local-first; run it with `npm run pangash-run -- --share --demo` and share through the ngrok tunnel URL it prints. |
+| Demo video | Placeholder: demo video link to be added |
 
 ## Inspiration
 

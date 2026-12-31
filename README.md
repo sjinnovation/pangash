@@ -1,4 +1,8 @@
-# Pangash
+<p align="center">
+  <img src="pangash-logo.png" alt="Pangash logo" width="140" />
+</p>
+
+<h1 align="center">Pangash</h1>
 
 **Pangash — Sandboxed browser debug agent with team replay + Cursor MCP**
 
@@ -25,6 +29,16 @@ Pangash turns a bug recording into context an AI coding agent can query. The Pan
 - **QA:** report a bug in one click, no manual log collecting.
 - **Developers:** get full context up front and fix instead of reproduce.
 - **Teams:** one shared link, timestamped comments, works for one tester or a whole team, free.
+
+## Demo
+
+**Record any tab with the Pangash Chrome extension.** One click captures video, console, network and user actions together.
+
+![Pangash Chrome extension popup open on a GitHub page](docs/images/extension-popup.png)
+
+**Replay it with full DevTools context.** Every request, with headers and bodies (secrets redacted automatically), is lined up with the video and ready to share or hand to Cursor through MCP.
+
+![Pangash replay viewer showing the Network tab and a JSON response inspector](docs/images/replay-viewer.png)
 
 ## Capturing a bug
 
